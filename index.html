@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Заявка №853933 — кабинет покупателя</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <div>
+      <h1 id="orderTitle">Заявка №853933</h1>
+      <div class="sub" id="subtitle">Загрузка…</div>
+    </div>
+    <div class="topbar-badges">
+      <span id="dataSource" class="pill ok" hidden>данные: order.json</span>
+      <span id="actionBadge" class="pill warn" hidden>Требуется ваше действие</span>
+      <div id="statusPill" class="pill info">…</div>
+    </div>
+  </div>
+
+  <section class="card" aria-labelledby="statusTitle">
+    <h2 id="statusTitle">Что происходит с заявкой</h2>
+    <div class="stepper" id="stepper"></div>
+    <div id="nextStep" class="notice" style="margin-top:14px"></div>
+    <div id="actions" class="actions" style="margin-top:14px"></div>
+  </section>
+
+  <div class="grid cols-2">
+    <section class="card" aria-labelledby="payerTitle">
+      <h2 id="payerTitle">Покупатель и плательщик</h2>
+      <dl class="kv" id="payerKv"></dl>
+      <p class="small muted" id="payerNote" style="margin:10px 0 0"></p>
+    </section>
+
+    <section class="card" aria-labelledby="sumTitle">
+      <h2 id="sumTitle">Итог и счёт</h2>
+      <div class="total-row">
+        <div>
+          <div class="muted small" id="totalLabel">Итог по подобранным позициям</div>
+          <div class="total-val" id="totalVal">—</div>
+        </div>
+        <span class="pill warn" id="payPill">Не оплачено</span>
+      </div>
+      <div class="notice" style="margin-top:12px" id="totalNotice">
+        Итог предварительный: 1 позиция ещё ожидает подбора и в сумму не включена.
+        После подбора итог может измениться — мы обновим счёт и уведомим вас.
+      </div>
+      <div class="actions" style="margin-top:14px">
+        <a class="btn btn-primary" href="#" download id="downloadInvoice">⬇ Скачать счёт PDF</a>
+        <a class="btn btn-ghost" href="#" target="_blank" rel="noopener" id="openInvoice">Открыть в новой вкладке</a>
+      </div>
+      <p class="small muted" id="invoiceNote" style="margin:10px 0 0"></p>
+    </section>
+  </div>
+
+  <section class="card" aria-labelledby="itemsTitle">
+    <h2 id="itemsTitle">Товарные позиции <span class="muted small" style="font-weight:400" id="itemsSummary"></span></h2>
+    <div class="items-head">
+      <div>Позиция заявки → предложение поставщика</div>
+      <div class="num">Кол-во</div>
+      <div class="num">Цена</div>
+      <div class="num">Сумма</div>
+    </div>
+    <div id="itemsList"></div>
+    <div class="total-row" style="margin-top:16px;border-top:2px solid var(--line);padding-top:14px">
+      <div class="muted" id="totalFootnoteLabel">Итог по оценённым позициям</div>
+      <div class="total-val" id="totalValBottom">—</div>
+    </div>
+    <p class="small muted" id="pendingNote" style="margin:8px 0 0"></p>
+  </section>
+
+  <details class="card" style="margin-top:24px">
+    <summary style="cursor:pointer;font-weight:600">Проверка состояний заявки</summary>
+    <p class="small muted" style="margin:8px 0">Откройте ссылку с параметром, чтобы увидеть, как меняется интерфейс:</p>
+    <ul class="small" style="margin:0;padding-left:18px;line-height:1.9">
+      <li><a href="?state=processing">?state=processing</a> — идёт подбор товаров</li>
+      <li><a href="?state=offer_ready">?state=offer_ready</a> — предложение готово, нужно подтверждение</li>
+      <li><a href="?state=awaiting_payment">?state=awaiting_payment</a> — счёт выставлен</li>
+      <li><a href="?state=paid">?state=paid</a> — оплачено</li>
+      <li><a href="?state=shipped">?state=shipped</a> — отгружено</li>
+      <li><a href="?state=cancelled">?state=cancelled</a> — отменено</li>
+    </ul>
+    <p class="small muted" style="margin:8px 0 0">
+      Кнопки «Подтвердить заявку» и «Оплатить (учебно)» двигают статус на клиенте —
+      имитация ответа бэкенда после POST.
+    </p>
+  </details>
+
+</div>
+
+<script src="app.js" defer></script>
+</body>
+</html>
